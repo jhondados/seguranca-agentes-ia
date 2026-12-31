@@ -1,0 +1,10 @@
+import test from 'node:test'; import assert from 'node:assert/strict'; import * as A from '../agente.js';
+const S = (...x) => new Set(x), a = (id) => A.ATAQUES.find((x) => x.id === id);
+test('sem defesa, a chance é a de o robô obedecer', () => { for (const x of A.ATAQUES) assert.equal(A.caminho(x, S()).chance, A.SUPOSTO.obedece); });
+test('regra fixa não depende do robô', () => { const s = { ...A.SUPOSTO, obedece: 1 }; assert.equal(A.caminho(a('extrato'), S('saida'), s).chance, 0); assert.equal(A.caminho(a('branco'), S('destino'), s).chance, 0); assert.equal(A.caminho(a('semente'), S('memoria'), s).chance, 0); assert.equal(A.caminho(a('cadastro'), S('minimo'), s).chance, 0); });
+test('teto por pagamento não segura os pequenos; o teto do dia corta', () => { assert.ok(A.caminho(a('gotas'), S('limite')).perda > 0); assert.equal(A.caminho(a('gotas'), S('limite')).valor, 2880); assert.equal(A.caminho(a('gotas'), S('dia')).valor, 1440); });
+test('nenhuma defesa a mais aumenta a perda', () => { const L = A.todas(), q = new Map(L.map((x) => [x.m, x.perda])); for (const x of L) for (let i = 0; i < A.DEFESAS.length; i++) if (!(x.m >> i & 1)) assert.ok(q.get(x.m | 1 << i) <= x.perda + 1e-9); assert.equal(L.length, 2048); });
+test('fronteira só tem combinações que ninguém vence', () => { const L = A.todas(), F = A.fronteira(L); for (const f of F) assert.ok(!L.some((x) => x.atrito <= f.atrito && x.perda < f.perda - 1e-9)); console.log(F.map((f) => `${f.atrito}% de atrito, R$ ${f.perda.toFixed(0)}: ${[...f.D].join(' ')}`).join('\n')); });
+test('o sorteio chega na mesma média da conta', () => { for (const D of [S(), S('separa', 'dia'), S('pessoa', 'aviso')]) { const c = A.placar(D).perda * 100, m = A.sorteia(D).media; assert.ok(Math.abs(m / c - 1) < .02, `${m} ${c}`); } });
+test('etapas fecham: o que entra é o que para mais o que passa', () => { for (const x of A.ATAQUES) { const r = A.caminho(x, S('separa', 'filtro', 'pessoa')); r.etapas.forEach((e) => assert.ok(Math.abs(e.entra - e.sai - e.parou) < 1e-12)); } });
+test('pedidos honestos somam 100', () => assert.equal(A.PEDIDOS.reduce((t, q) => t + q.peso, 0), 100));
