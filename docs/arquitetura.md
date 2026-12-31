@@ -1,5 +1,7 @@
 # Arquitetura de O robô e o golpista
 
+**Português** | [English](arquitetura.en.md)
+
 ## O caminho
 
 ```mermaid
@@ -25,6 +27,7 @@ flowchart LR
 | `comum/mapa.js` | mapa do Brasil |
 | `comum/graficos.js` | gráficos |
 | `comum/territorio.js` | abas de região, estado, cidade e bairro |
+| `en/` | a mesma página em inglês, gerada a partir dos arquivos acima |
 | `dados/*.py` | preparo dos dados |
 
 ## Riscos pensados

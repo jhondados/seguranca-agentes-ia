@@ -1,5 +1,7 @@
 # O robô e o golpista
 
+**Português** | [English](README.en.md)
+
 Um banco deixa um robô de IA pagar contas. Um golpista esconde uma ordem em um e-mail comum. Quem ganha?
 
 **[Abrir a página](https://jhondados.github.io/seguranca-agentes-ia/)**

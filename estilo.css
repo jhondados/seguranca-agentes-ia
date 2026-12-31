@@ -17,3 +17,4 @@ h1,h2,h3{font-weight:600;letter-spacing:-.015em}.cartao h3{font-size:1.42rem;fon
 @media(max-width:900px){.cena{grid-template-columns:minmax(0,1fr)}.meia{padding:20px 16px}.golpes{display:flex;overflow-x:auto;margin-inline:-14px;padding:2px 14px 8px;scrollbar-width:none}.golpes button{flex:0 0 190px}.passo-l{min-height:0}.reguas{grid-template-columns:1fr}.capa{padding:34px 18px 22px}}
 
 .como{margin-top:20px;border-top:1px solid var(--lin);padding-top:16px}.como h4{margin:0 0 6px;font-size:.95rem}.como p{margin:0 0 16px;font-size:.93rem;color:var(--t2)}
+@media(max-width:900px){.capa{padding-top:60px}}
